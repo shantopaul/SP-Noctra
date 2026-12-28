@@ -6,8 +6,8 @@
 **Version Target:** `1.0.0`  
 **Active Branch:** `feature/1.0.0`  
 **Last Updated:** 2026-12-28  
-**Current Phase:** Phase 9 Complete — Ready for Phase 10  
-**Active File:** None *(next: Phase 10 — E2E fixtures, docs & store zip package)*  
+**Current Phase:** All 10 Phases Complete — `v1.0.0` Release Candidate Verified  
+**Active File:** None *(all phases complete on `feature/1.0.0`, ready for PR / merge to `main`)*  
 
 ---
 
@@ -15,15 +15,16 @@
 
 | Field | Status |
 | :--- | :--- |
-| **Phase** | Phase 9 / 10 Complete |
-| **Currently Working On** | Phase 9 verification complete & pushed on `feature/1.0.0` |
-| **Next Immediate Task** | Phase 10: Playwright E2E fixtures, `README.md`, `PRIVACY.md`, `QA_CHECKLIST.md`, `STORE_LISTING.md` & store `.zip` |
-| **Build Status** | PASS (`node scripts/build.mjs` → `dist/`, 547ms; `early.js` 3.9 KB, `engine.js` 59.8 KB) |
+| **Phase** | **10 / 10 Complete** |
+| **Currently Working On** | Phase 10 verified & pushed on `feature/1.0.0` |
+| **Next Immediate Task** | Manual real-site QA (`QA_CHECKLIST.md`), capture store screenshots (`STORE_LISTING.md`), merge PR to `main` |
+| **Build Status** | PASS (`node scripts/build.mjs` → `dist/`, 538ms; `early.js` 3.9 KB, `engine.js` 59.8 KB) |
 | **Typecheck** | PASS (`tsc --noEmit`, 0 errors) |
 | **Lint** | PASS (`eslint .`, 0 errors, 0 warnings) |
 | **Format Check** | PASS (`prettier --check .`) |
 | **Unit Tests** | PASS (`vitest run`: 11 files, 65 / 65 tests passed) |
-| **ZIP Package** | PASS (Phase 1 verified `SP-Noctra-v1.0.0.zip`) |
+| **E2E Tests** | PASS (`playwright test`: 7 / 7 Chromium fixture tests passed in 9.8s) |
+| **ZIP Package** | PASS (`SP-Noctra-v1.0.0.zip`, 25 files, 80.8 KB) |
 | **Blockers** | None |
 
 ---
@@ -98,6 +99,13 @@
 - [x] `src/content/style-generator.ts` — added `<mark>` highlight readability and chart SVG `<text>` label adaptation (data fills preserved).
 - [x] `tests/unit/adapters.test.ts` — 3 tests verifying minimal registry matching, non-match fallback to generic engine, and zero `invert()` in adapter CSS.
 
+### Phase 10 — E2E Fixture Tests, Docs & Store Packaging (`feature/1.0.0`)
+- [x] `src/content/engine.ts` — critical real-browser bug fix caught by Playwright E2E: synchronously set `earlyStyle.disabled = true` while running `detectDocumentTheme()` so `early.ts`'s dark background does not skew detection (zero repaint/zero white flash).
+- [x] `tests/fixtures/` — 9 fixture pages (+ `iframe-child.html`): `light`, `dark`, `mixed`, `rich-ui`, `spa-dynamic`, `shadow-dom`, `iframe-host`, `css-vars`, `gradients-overlays`.
+- [x] `playwright.config.ts`, `tests/e2e/helpers.ts`, `tests/e2e/fixtures.spec.ts` — real Chromium extension E2E suite (7/7 passing), including cached-Chromium fallback helper.
+- [x] `README.md`, `PRIVACY.md`, `QA_CHECKLIST.md`, `STORE_LISTING.md` — full honest docs, permissions justification, measured bundle sizes, manual QA matrix, and screenshot capture plan.
+- [x] Packaged `SP-Noctra-v1.0.0.zip` (25 files, **80.8 KB**).
+
 ---
 
 ## 3. Phase Progress Checklist
@@ -111,7 +119,7 @@
 - [x] **Phase 7:** Options page, searchable site rules manager, JSON export/import & reset
 - [x] **Phase 8:** Background orchestration (modes, schedule alarms, shortcut, icon states, context menu)
 - [x] **Phase 9:** Curated minimal site adapters & visual/performance polish
-- [ ] **Phase 10:** Playwright E2E fixture tests, `README.md`, `PRIVACY.md`, `QA_CHECKLIST.md`, `STORE_LISTING.md` & `.zip` package
+- [x] **Phase 10:** Playwright E2E fixture tests, `README.md`, `PRIVACY.md`, `QA_CHECKLIST.md`, `STORE_LISTING.md` & `.zip` package
 
 ---
 
@@ -123,6 +131,7 @@
 | 2026-12-28 | Zero runtime dependencies in MV3 extension bundle | Keeps `document_start` script fast, tiny, auditable, and strictly offline. |
 | 2026-12-28 | `scripts/build.mjs` builds content scripts as separate classic IIFEs | Prevents MV3 ES-module content script import failures. |
 | 2026-12-28 | OKLab/OKLCH for contrast solver and color transformation | Perceptually uniform lightness remapping preserves brand hue far better than naive HSL. |
+| 2026-12-28 | Synchronously toggle `earlyStyle.disabled = true` during detection | Caught by real Chromium E2E: prevents `early.ts` provisional dark fill from making light pages look already-dark while keeping zero white flash. |
 | 2026-12-28 | Check `grad` suffix before `rad` in `parseAngle` | Caught by unit test: `200grad` ends with `rad`. |
 | 2026-12-28 | Zero-length schedule window (`start === end`) treated as inactive | Avoids accidental always-on behavior while users pick times. |
 | 2026-12-28 | Conservative sync limits (`90KB` total, `7.5KB` item) | Prevents Chrome sync quota errors with graceful overflow fallback to `storage.local`. |
@@ -140,4 +149,4 @@
 
 ## 6. Session Log
 
-- **2026-12-28:** Completed Phase 9 (3 minimal adapters + registry, engine integration, `mark` & chart label polish, `adapters.test.ts`). Measured `early.js` at 3.9 KB and `engine.js` at 59.8 KB; 65/65 unit tests, typecheck, lint, format:check, and build passing.
+- **2026-12-28:** Completed Phase 10 (9 fixtures, Playwright E2E suite, synchronous `earlyStyle.disabled` bug fix, `README.md`, `PRIVACY.md`, `QA_CHECKLIST.md`, `STORE_LISTING.md`, and `SP-Noctra-v1.0.0.zip` 80.8 KB). All 65 unit tests + 7 E2E tests + typecheck + lint + format:check + build passing.
