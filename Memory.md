@@ -6,8 +6,8 @@
 **Version Target:** `1.0.0`  
 **Active Branch:** `feature/1.0.0`  
 **Last Updated:** 2026-12-28  
-**Current Phase:** Phase 2 Complete — Ready for Phase 3  
-**Active File:** None *(next: Phase 3 — `src/content/detector.ts`, `region-classifier.ts`, `sanitize.ts`)*  
+**Current Phase:** Phase 3 Complete — Ready for Phase 4  
+**Active File:** None *(next: Phase 4 — `early.ts`, `css-vars.ts`, `style-generator.ts`, `media-guard.ts`, `engine.ts`)*  
 
 ---
 
@@ -15,14 +15,14 @@
 
 | Field | Status |
 | :--- | :--- |
-| **Phase** | Phase 2 / 10 Complete |
-| **Currently Working On** | Phase 2 verification complete & pushed on `feature/1.0.0` |
-| **Next Immediate Task** | Phase 3: Weighted multi-signal light/dark/mixed detection engine, region classifier & sanitizer |
-| **Build Status** | PASS (`node scripts/build.mjs` → `dist/`, 267ms) |
+| **Phase** | Phase 3 / 10 Complete |
+| **Currently Working On** | Phase 3 verification complete & pushed on `feature/1.0.0` |
+| **Next Immediate Task** | Phase 4: Zero-white-flash injector, CSS variable overrides, layered style generator, media guard & engine orchestrator |
+| **Build Status** | PASS (`node scripts/build.mjs` → `dist/`, 279ms) |
 | **Typecheck** | PASS (`tsc --noEmit`, 0 errors) |
 | **Lint** | PASS (`eslint .`, 0 errors, 0 warnings) |
 | **Format Check** | PASS (`prettier --check .`) |
-| **Unit Tests** | PASS (`vitest run`: 7 files, 40 / 40 tests passed) |
+| **Unit Tests** | PASS (`vitest run`: 8 files, 51 / 51 tests passed) |
 | **ZIP Package** | PASS (Phase 1 verified `SP-Noctra-v1.0.0.zip`) |
 | **Blockers** | None |
 
@@ -58,13 +58,19 @@
 - [x] `src/shared/color/gradient.ts` — gradient stop transformer & dark-appropriate shadow transformer.
 - [x] `tests/unit/` — 7 test files (`color-parse`, `color-contrast`, `color-transform`, `themes`, `schema-migration`, `schedule`, `url-messages`), 40/40 tests passing including WCAG AA checks for all 4 built-in themes.
 
+### Phase 3 — Smart Light / Dark / Mixed Detection Engine (`feature/1.0.0`)
+- [x] `src/content/sanitize.ts` — `escapeCssIdent`, `isSafeCustomPropertyName`, `sanitizeCssValue`, `sanitizeCssColorValue`, `isSafeMarkerValue` (rejects breakout/script/import payloads).
+- [x] `src/content/detector.ts` — pure `classifyFromSignals()` + live DOM `detectDocumentTheme()` combining area-weighted region luminance, `html`/`body` background, text luminance, CSS/meta `color-scheme`, dark/light class & `data-theme` hints, `meta[name="theme-color"]`, and `prefers-color-scheme: dark` stylesheet responsiveness (cross-origin safe).
+- [x] `src/content/region-classifier.ts` — pure `classifyRegionLuminance()` + `markMixedRegions()` / `clearRegionMarkers()` tagging only light regions on `mixed` pages while leaving already-dark regions untouched.
+- [x] `tests/unit/detector.test.ts` — 11 tests covering pure light, pure dark, mixed (dark header & dark canvas + light cards), low-confidence fallback, region luminance compositing, and sanitizer injection defense.
+
 ---
 
 ## 3. Phase Progress Checklist
 
 - [x] **Phase 1:** Project scaffold, manifest, build pipeline & icons
 - [x] **Phase 2:** Shared types, schema migrations, themes, color engine & unit tests
-- [ ] **Phase 3:** Smart light/dark/mixed detection engine & region classifier
+- [x] **Phase 3:** Smart light/dark/mixed detection engine & region classifier
 - [ ] **Phase 4:** Zero-white-flash injector, layered transform engine & media guard
 - [ ] **Phase 5:** Dynamic content (`MutationObserver`), open Shadow DOM, iframes & `adoptedStyleSheets`
 - [ ] **Phase 6:** Popup UI (`360px`)
@@ -100,4 +106,4 @@
 
 ## 6. Session Log
 
-- **2026-12-28:** Completed Phase 1 on `feature/1.0.0` and pushed. Completed Phase 2 shared modules, OKLCH color engine, and 40 unit tests (1 real `parseAngle` bug caught & fixed); all checks passing.
+- **2026-12-28:** Completed Phase 1 & Phase 2 on `feature/1.0.0` and pushed. Completed Phase 3 (`sanitize.ts`, `detector.ts`, `region-classifier.ts`, `detector.test.ts`); 51/51 unit tests, typecheck, lint, format:check, and build passing.
