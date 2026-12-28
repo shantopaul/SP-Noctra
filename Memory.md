@@ -6,8 +6,8 @@
 **Version Target:** `1.0.0`  
 **Active Branch:** `feature/1.0.0`  
 **Last Updated:** 2026-12-28  
-**Current Phase:** Phase 4 Complete — Ready for Phase 5  
-**Active File:** None *(next: Phase 5 — `src/content/observer.ts`, `src/content/shadow-iframe.ts`)*  
+**Current Phase:** Phase 5 Complete — Ready for Phase 6  
+**Active File:** None *(next: Phase 6 — Popup UI `src/popup/popup.{html,css,ts}`)*  
 
 ---
 
@@ -15,14 +15,14 @@
 
 | Field | Status |
 | :--- | :--- |
-| **Phase** | Phase 4 / 10 Complete |
-| **Currently Working On** | Phase 4 verification complete & pushed on `feature/1.0.0` |
-| **Next Immediate Task** | Phase 5: Budgeted `MutationObserver`, SPA route hooks, open Shadow DOM, `adoptedStyleSheets` & iframe theming |
-| **Build Status** | PASS (`node scripts/build.mjs` → `dist/`, 439ms; `early.js` 3.9 KB, `engine.js` 48.4 KB) |
+| **Phase** | Phase 5 / 10 Complete |
+| **Currently Working On** | Phase 5 verification complete & pushed on `feature/1.0.0` |
+| **Next Immediate Task** | Phase 6: Minimal active-theme-mirrored Popup UI (`360px`) |
+| **Build Status** | PASS (`node scripts/build.mjs` → `dist/`, 533ms; `early.js` 3.9 KB, `engine.js` 57.4 KB) |
 | **Typecheck** | PASS (`tsc --noEmit`, 0 errors) |
 | **Lint** | PASS (`eslint .`, 0 errors, 0 warnings) |
 | **Format Check** | PASS (`prettier --check .`) |
-| **Unit Tests** | PASS (`vitest run`: 9 files, 57 / 57 tests passed) |
+| **Unit Tests** | PASS (`vitest run`: 10 files, 62 / 62 tests passed) |
 | **ZIP Package** | PASS (Phase 1 verified `SP-Noctra-v1.0.0.zip`) |
 | **Blockers** | None |
 
@@ -72,6 +72,12 @@
 - [x] `src/content/engine.ts` — full reversible lifecycle orchestrator (`engine.js` **49,569 bytes**) with `requestAnimationFrame`-budgeted transforms, exact inline style snapshot/restore `teardown()`, `bfcache` (`pageshow`), system-theme live listener, typed messaging, and origin cache updates.
 - [x] `tests/unit/style-generator.test.ts` — 6 tests verifying CSS safety, media-dim toggle, mixed/conservative scoping, semantic variable role inference, and sanitizer rejection.
 
+### Phase 5 — Dynamic Content, Shadow DOM, Iframes & Constructable Stylesheets (`feature/1.0.0`)
+- [x] `src/content/observer.ts` — `NoctraObserver` with batched `requestAnimationFrame` subtree handling, `runMuted()` anti-loop guard, stylesheet-swap & large-DOM debounced re-evaluation, lightweight theme-toggle watcher (dormant-safe on dark sites), and reversible SPA history (`pushState`/`replaceState`/`popstate`/`hashchange`) hooks.
+- [x] `src/content/shadow-iframe.ts` — `ShadowIframeManager` theming open Shadow DOM roots (preferring `adoptedStyleSheets` with `<style>` fallback), document constructable stylesheet sync, and same-origin iframes while skipping sensitive payment/CAPTCHA frames.
+- [x] `src/content/engine.ts` — integrated dynamic observer, muted writes, `ShadowIframeManager`, `pagehide` leak-free teardown, and `bfcache` restore handling (`engine.js` **58,743 bytes**).
+- [x] `tests/unit/shadow-observer.test.ts` — 5 tests covering observer anti-loop guards, theme-toggle attribute matching, shadow/iframe CSS safety, and sensitive iframe filtering.
+
 ---
 
 ## 3. Phase Progress Checklist
@@ -80,7 +86,7 @@
 - [x] **Phase 2:** Shared types, schema migrations, themes, color engine & unit tests
 - [x] **Phase 3:** Smart light/dark/mixed detection engine & region classifier
 - [x] **Phase 4:** Zero-white-flash injector, layered transform engine & media guard
-- [ ] **Phase 5:** Dynamic content (`MutationObserver`), open Shadow DOM, iframes & `adoptedStyleSheets`
+- [x] **Phase 5:** Dynamic content (`MutationObserver`), open Shadow DOM, iframes & `adoptedStyleSheets`
 - [ ] **Phase 6:** Popup UI (`360px`)
 - [ ] **Phase 7:** Options page, searchable site rules manager, JSON export/import & reset
 - [ ] **Phase 8:** Background orchestration (modes, schedule alarms, shortcut, icon states, context menu)
@@ -108,10 +114,10 @@
 - Browser-restricted pages (`chrome://`, Chrome Web Store, PDF viewer internals) cannot be scripted by MV3 extensions.
 - Closed Shadow DOM roots cannot be inspected or styled externally.
 - Payment/CAPTCHA iframes are intentionally skipped (`isSensitiveIframeUrl`).
-- `early.js` payload measured at **4,015 bytes (3.9 KB)**; `engine.js` self-contained bundle measured at **49,569 bytes (48.4 KB)** (zero Rollup warnings).
+- `early.js` payload measured at **4,015 bytes (3.9 KB)**; `engine.js` self-contained bundle measured at **58,743 bytes (57.4 KB)** (zero Rollup warnings).
 
 ---
 
 ## 6. Session Log
 
-- **2026-12-28:** Completed Phase 4 (`early.ts`, `css-vars.ts`, `style-generator.ts`, `media-guard.ts`, `engine.ts`, `style-generator.test.ts`). Measured `early.js` at 3.9 KB and `engine.js` at 48.4 KB; 57/57 unit tests, typecheck, lint, format:check, and build passing.
+- **2026-12-28:** Completed Phase 5 (`observer.ts`, `shadow-iframe.ts`, `engine.ts` integration, `shadow-observer.test.ts`). Measured `early.js` at 3.9 KB and `engine.js` at 57.4 KB; 62/62 unit tests, typecheck, lint, format:check, and build passing.
