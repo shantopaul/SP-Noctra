@@ -6,8 +6,8 @@
 **Version Target:** `1.0.0`  
 **Active Branch:** `feature/1.0.0`  
 **Last Updated:** 2026-12-28  
-**Current Phase:** Phase 8 Complete — Ready for Phase 9  
-**Active File:** None *(next: Phase 9 — Site adapters registry `src/adapters/*` & polish)*  
+**Current Phase:** Phase 9 Complete — Ready for Phase 10  
+**Active File:** None *(next: Phase 10 — E2E fixtures, docs & store zip package)*  
 
 ---
 
@@ -15,14 +15,14 @@
 
 | Field | Status |
 | :--- | :--- |
-| **Phase** | Phase 8 / 10 Complete |
-| **Currently Working On** | Phase 8 verification complete & pushed on `feature/1.0.0` |
-| **Next Immediate Task** | Phase 9: Curated minimal site-adapter registry & visual/performance polish |
-| **Build Status** | PASS (`node scripts/build.mjs` → `dist/`, 552ms; `early.js` 3.9 KB, `engine.js` 57.4 KB) |
+| **Phase** | Phase 9 / 10 Complete |
+| **Currently Working On** | Phase 9 verification complete & pushed on `feature/1.0.0` |
+| **Next Immediate Task** | Phase 10: Playwright E2E fixtures, `README.md`, `PRIVACY.md`, `QA_CHECKLIST.md`, `STORE_LISTING.md` & store `.zip` |
+| **Build Status** | PASS (`node scripts/build.mjs` → `dist/`, 547ms; `early.js` 3.9 KB, `engine.js` 59.8 KB) |
 | **Typecheck** | PASS (`tsc --noEmit`, 0 errors) |
 | **Lint** | PASS (`eslint .`, 0 errors, 0 warnings) |
 | **Format Check** | PASS (`prettier --check .`) |
-| **Unit Tests** | PASS (`vitest run`: 10 files, 62 / 62 tests passed) |
+| **Unit Tests** | PASS (`vitest run`: 11 files, 65 / 65 tests passed) |
 | **ZIP Package** | PASS (Phase 1 verified `SP-Noctra-v1.0.0.zip`) |
 | **Blockers** | None |
 
@@ -92,6 +92,12 @@
 - [x] `src/background/menus-commands.ts` — minimal `"Toggle SP Noctra on this site"` context menu (idempotent registration) and `Alt+Shift+D` (`toggle-site`) keyboard command wiring.
 - [x] `src/background/service-worker.ts` — MV3 lifecycle migrations (`onInstalled`, `onStartup`), `storage.onChanged` alarm sync, `tabs.onActivated`/`onUpdated` icon sync, validated typed message router, and live cross-tab state broadcasts.
 
+### Phase 9 — Curated Site Adapters & Visual Polish (`feature/1.0.0`)
+- [x] `src/adapters/types.ts`, `src/adapters/registry.ts`, and 3 curated adapters (`wikipedia.ts`, `google-docs-sheets.ts`, `maps.ts`) keeping exceptions strictly minimal while protecting math images, canvas editors, and map tile panes.
+- [x] `src/content/engine.ts` — wired `findMatchingAdapter()` supporting `preferredMode`, `protectedSelectors`, and reversible `<style data-sp-noctra="adapter">` injection (`engine.js` **61,260 bytes**).
+- [x] `src/content/style-generator.ts` — added `<mark>` highlight readability and chart SVG `<text>` label adaptation (data fills preserved).
+- [x] `tests/unit/adapters.test.ts` — 3 tests verifying minimal registry matching, non-match fallback to generic engine, and zero `invert()` in adapter CSS.
+
 ---
 
 ## 3. Phase Progress Checklist
@@ -104,7 +110,7 @@
 - [x] **Phase 6:** Popup UI (`360px`)
 - [x] **Phase 7:** Options page, searchable site rules manager, JSON export/import & reset
 - [x] **Phase 8:** Background orchestration (modes, schedule alarms, shortcut, icon states, context menu)
-- [ ] **Phase 9:** Curated minimal site adapters & visual/performance polish
+- [x] **Phase 9:** Curated minimal site adapters & visual/performance polish
 - [ ] **Phase 10:** Playwright E2E fixture tests, `README.md`, `PRIVACY.md`, `QA_CHECKLIST.md`, `STORE_LISTING.md` & `.zip` package
 
 ---
@@ -128,10 +134,10 @@
 - Browser-restricted pages (`chrome://`, Chrome Web Store, PDF viewer internals) cannot be scripted by MV3 extensions.
 - Closed Shadow DOM roots cannot be inspected or styled externally.
 - Payment/CAPTCHA iframes are intentionally skipped (`isSensitiveIframeUrl`).
-- `early.js` payload measured at **4,015 bytes (3.9 KB)**; `engine.js` self-contained bundle measured at **58,743 bytes (57.4 KB)** (zero Rollup warnings).
+- `early.js` payload measured at **4,015 bytes (3.9 KB)**; `engine.js` self-contained bundle measured at **61,260 bytes (59.8 KB)** (zero Rollup warnings).
 
 ---
 
 ## 6. Session Log
 
-- **2026-12-28:** Completed Phase 8 (`icon-manager.ts`, `scheduler.ts`, `menus-commands.ts`, `service-worker.ts`); 62/62 unit tests, typecheck, lint, format:check, and build passing.
+- **2026-12-28:** Completed Phase 9 (3 minimal adapters + registry, engine integration, `mark` & chart label polish, `adapters.test.ts`). Measured `early.js` at 3.9 KB and `engine.js` at 59.8 KB; 65/65 unit tests, typecheck, lint, format:check, and build passing.
