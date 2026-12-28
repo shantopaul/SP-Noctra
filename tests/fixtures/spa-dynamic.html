@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>SPA Dynamic Fixture</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        background: #ffffff;
+        color: #111827;
+        font-family: system-ui, sans-serif;
+      }
+      .dynamic-card {
+        margin-top: 12px;
+        padding: 16px;
+        background: #ffffff;
+        color: #111827;
+        border: 1px solid #d1d5db;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>SPA Feed</h1>
+      <button id="add-item" type="button">Load more</button>
+      <div id="feed"></div>
+    </main>
+    <script>
+      document.getElementById('add-item').addEventListener('click', () => {
+        const card = document.createElement('div');
+        card.className = 'dynamic-card';
+        card.style.backgroundColor = '#ffffff';
+        card.style.color = '#111827';
+        card.textContent = 'Dynamically loaded item';
+        document.getElementById('feed').appendChild(card);
+        history.pushState({ page: 2 }, '', '?page=2');
+      });
+    </script>
+  </body>
+</html>

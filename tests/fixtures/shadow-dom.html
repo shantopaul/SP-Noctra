@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Shadow DOM Fixture</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        background: #ffffff;
+        color: #111827;
+        font-family: system-ui, sans-serif;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Web Component Fixture</h1>
+    <div id="host"></div>
+    <script>
+      const host = document.getElementById('host');
+      const shadow = host.attachShadow({ mode: 'open' });
+      const sheet = new CSSStyleSheet();
+      sheet.replaceSync('p { margin: 0; padding: 12px; border: 1px solid #d1d5db; }');
+      shadow.adoptedStyleSheets = [sheet];
+      const p = document.createElement('p');
+      p.textContent = 'Inside open Shadow DOM with adoptedStyleSheets.';
+      shadow.appendChild(p);
+    </script>
+  </body>
+</html>
