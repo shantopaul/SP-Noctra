@@ -23,7 +23,9 @@ import { isRestrictedUrl, isSensitiveIframeUrl, normalizeOrigin } from '../share
 import { buildCssVarOverrideCss, collectRootCssVariables } from './css-vars';
 import { detectDocumentTheme } from './detector';
 import { applyMediaGuards, clearMediaMarkers } from './media-guard';
+import { NoctraObserver } from './observer';
 import { clearRegionMarkers, markMixedRegions, REGION_ATTR } from './region-classifier';
+import { ShadowIframeManager } from './shadow-iframe';
 import {
   ACTIVE_ATTR,
   BG_IMAGE_ATTR,
@@ -77,9 +79,15 @@ class NoctraEngine {
   private rafHandle: number | null = null;
   private mediaQuery: MediaQueryList | null = null;
   private generation = 0;
+  private observer: NoctraObserver;
+  private shadowIframe = new ShadowIframeManager();
 
   constructor() {
     this.origin = normalizeOrigin(window.location.href);
+    this.observer = new NoctraObserver({
+      onSubtreeAdded: (roots) => this.handleDynamicSubtrees(roots),
+      onReevaluateNeeded: () => void this.evaluate(),
+    });
   }
 
   public async start(): Promise<void> {
@@ -89,6 +97,7 @@ class NoctraEngine {
 
     this.settings = await loadSettings();
     this.registerListeners();
+    this.observer.startGlobalWatchers();
 
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', () => void this.evaluate(), { once: true });
@@ -225,25 +234,27 @@ class NoctraEngine {
       transformMode = 'full';
     }
 
-    // 1. Apply layered base stylesheet atomically before removing early provisional layer.
-    this.injectBaseStyle(transformMode, palette, comfort.dimMedia);
+    // 1–5. Atomically apply stylesheets, markers, media guards, shadow/iframe sheets without self-triggering observer.
+    let baseCss = '';
+    this.observer.runMuted(() => {
+      baseCss = this.injectBaseStyle(transformMode, palette, comfort.dimMedia);
+      this.injectVarsStyle(transformMode, palette);
+      this.shadowIframe.syncDocumentConstructableSheet(document, baseCss);
+      document.documentElement.setAttribute(ACTIVE_ATTR, transformMode);
+      this.removeEarlyLayer();
 
-    // 2. Override site CSS custom properties where detectable.
-    this.injectVarsStyle(transformMode, palette);
+      if (transformMode === 'mixed') {
+        markMixedRegions(document);
+      }
 
-    // 3. Activate scope attribute and seamlessly remove early provisional style.
-    document.documentElement.setAttribute(ACTIVE_ATTR, transformMode);
-    this.removeEarlyLayer();
+      applyMediaGuards(document);
+      this.shadowIframe.apply(document, palette, comfort.dimMedia);
+    });
 
-    // 4. Mark mixed-page regions so already-dark sections remain untouched.
-    if (transformMode === 'mixed') {
-      markMixedRegions(document);
-    }
+    // 6. Start budgeted observer for dynamic content / SPAs / newly mounted modals & frames.
+    this.observer.startContentObserver();
 
-    // 5. Apply non-destructive image/logo/QR/bg-image guards.
-    applyMediaGuards(document);
-
-    // 6. Progressively transform elements with explicit light backgrounds/text/borders/shadows.
+    // 7. Progressively transform elements with explicit light backgrounds/text/borders/shadows.
     if (transformMode !== 'conservative') {
       this.scheduleElementTransform(document.body, palette, transformMode, runToken);
     }
@@ -260,12 +271,47 @@ class NoctraEngine {
   public transformSubtree(root: Element): void {
     if (!this.isActive || !this.lastPalette) return;
     const mode = document.documentElement.getAttribute(ACTIVE_ATTR) as TransformMode | null;
-    if (!mode || mode === 'conservative') return;
-    applyMediaGuards(root);
-    this.scheduleElementTransform(root, this.lastPalette, mode, this.generation);
+    if (!mode) return;
+    const rule = this.origin ? this.settings.siteRules[this.origin] : undefined;
+    const dimMedia = mergeEffectiveComfort(this.settings.comfort, rule?.comfort).dimMedia;
+
+    this.observer.runMuted(() => {
+      applyMediaGuards(root);
+      this.shadowIframe.apply(root, this.lastPalette!, dimMedia);
+    });
+    if (mode !== 'conservative') {
+      this.scheduleElementTransform(root, this.lastPalette, mode, this.generation);
+    }
   }
 
-  private injectBaseStyle(mode: TransformMode, palette: ThemePalette, dimMedia: number): void {
+  private handleDynamicSubtrees(roots: Element[]): void {
+    if (!this.isActive || !this.lastPalette) return;
+    const mode = document.documentElement.getAttribute(ACTIVE_ATTR) as TransformMode | null;
+    if (!mode) return;
+    const rule = this.origin ? this.settings.siteRules[this.origin] : undefined;
+    const dimMedia = mergeEffectiveComfort(this.settings.comfort, rule?.comfort).dimMedia;
+
+    this.observer.runMuted(() => {
+      for (const root of roots) {
+        if (!root.isConnected) continue;
+        if (mode === 'mixed') {
+          markMixedRegions(document);
+        }
+        applyMediaGuards(root);
+        this.shadowIframe.apply(root, this.lastPalette!, dimMedia);
+      }
+    });
+
+    if (mode !== 'conservative') {
+      for (const root of roots) {
+        if (root.isConnected) {
+          this.scheduleElementTransform(root, this.lastPalette, mode, this.generation);
+        }
+      }
+    }
+  }
+
+  private injectBaseStyle(mode: TransformMode, palette: ThemePalette, dimMedia: number): string {
     const css = generateThemeCss({ mode, palette, dimMediaPercent: dimMedia });
     let el = document.getElementById(BASE_STYLE_ID) as HTMLStyleElement | null;
     if (!el) {
@@ -275,6 +321,7 @@ class NoctraEngine {
       (document.head ?? document.documentElement).appendChild(el);
     }
     el.textContent = css;
+    return css;
   }
 
   private injectVarsStyle(mode: TransformMode, palette: ThemePalette): void {
@@ -433,31 +480,35 @@ class NoctraEngine {
   }
 
   /**
-   * Completely reverses every style, attribute, marker, and inline override without page reload.
+   * Completely reverses every style, attribute, marker, observer, shadow sheet, and inline override without page reload.
    */
   public teardown(): void {
     this.generation += 1;
+    this.observer.stopContentObserver();
     if (this.rafHandle !== null) {
       window.cancelAnimationFrame(this.rafHandle);
       this.rafHandle = null;
     }
 
-    for (const [el, saved] of this.savedInlineStyles) {
-      if (saved.hadStyleAttr) {
-        el.setAttribute('style', saved.styleText);
-      } else {
-        el.removeAttribute('style');
+    this.observer.runMuted(() => {
+      for (const [el, saved] of this.savedInlineStyles) {
+        if (saved.hadStyleAttr) {
+          el.setAttribute('style', saved.styleText);
+        } else {
+          el.removeAttribute('style');
+        }
       }
-    }
-    this.savedInlineStyles.clear();
+      this.savedInlineStyles.clear();
 
-    clearRegionMarkers(document);
-    clearMediaMarkers(document);
-    clearColorTransformCache();
+      clearRegionMarkers(document);
+      clearMediaMarkers(document);
+      this.shadowIframe.teardown(document);
+      clearColorTransformCache();
 
-    document.getElementById(BASE_STYLE_ID)?.remove();
-    document.getElementById(VARS_STYLE_ID)?.remove();
-    document.documentElement?.removeAttribute(ACTIVE_ATTR);
+      document.getElementById(BASE_STYLE_ID)?.remove();
+      document.getElementById(VARS_STYLE_ID)?.remove();
+      document.documentElement?.removeAttribute(ACTIVE_ATTR);
+    });
 
     this.isActive = false;
   }
@@ -510,7 +561,17 @@ class NoctraEngine {
     // Handle bfcache navigation restores cleanly.
     window.addEventListener('pageshow', (event) => {
       if (event.persisted) {
+        this.observer.startGlobalWatchers();
         void this.evaluate();
+      }
+    });
+
+    // Cleanly release observers/SPA hooks when page unloads (prevents leaks).
+    window.addEventListener('pagehide', (event) => {
+      if (!event.persisted) {
+        this.observer.destroy();
+      } else {
+        this.observer.stopContentObserver();
       }
     });
 
