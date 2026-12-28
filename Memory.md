@@ -149,4 +149,5 @@
 
 ## 6. Session Log
 
+- **2026-12-28:** Added MIT `LICENSE`, `CONTRIBUTING.md`, and updated `README.md` license/contributing links on `feature/1.0.0`.
 - **2026-12-28:** Real-site QA fix from user screenshots on `otp.haiproxy.top`: replaced cancelling rAF queue with persistent deduplicated `transformQueue` in `engine.ts`, added `!important` inline priority for computed light overrides (fully restored on teardown), observed dynamic `class` mutations in `observer.ts`, tightened popup vertical spacing to eliminate scrollbar, and added 2 E2E regression tests. All 65 unit + 9 E2E tests passing.

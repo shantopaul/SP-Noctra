@@ -9,6 +9,7 @@
 *Premium dark mode for the websites that forgot to build one.*
 
 ![Version](https://img.shields.io/badge/version-1.0.0-6EA8FE?style=flat-square&labelColor=0B0F14)
+![License](https://img.shields.io/badge/license-MIT-4ADE80?style=flat-square&labelColor=0B0F14)
 ![Manifest V3](https://img.shields.io/badge/Manifest-V3-4ADE80?style=flat-square&labelColor=0B0F14)
 ![TypeScript](https://img.shields.io/badge/TypeScript-Strict-6EA8FE?style=flat-square&labelColor=0B0F14)
 ![Runtime Dependencies](https://img.shields.io/badge/runtime_deps-0-4ADE80?style=flat-square&labelColor=0B0F14)
@@ -316,12 +317,14 @@ Found a site that looks wrong (white card, faint text, missing logo, flash)? Ope
 | [PRIVACY.md](PRIVACY.md) | Plain-language local-only privacy policy |
 | [QA_CHECKLIST.md](QA_CHECKLIST.md) | Manual QA verification checklist & site archetype matrix |
 | [STORE_LISTING.md](STORE_LISTING.md) | Chrome Web Store copy draft & screenshot capture plan |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Contributor setup, engineering rules, commit style & PR checklist |
+| [LICENSE](LICENSE) | MIT open-source license |
 
 ---
 
 ## License
 
-This repository does not currently include a `LICENSE` file. Add your preferred open-source license (for example MIT) before making the repository public.
+Licensed under the [MIT License](LICENSE) © 2026 Shanto Paul.
 
 <div align="center">
 
