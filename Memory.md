@@ -18,7 +18,7 @@
 | **Phase** | **10 / 10 Complete** |
 | **Currently Working On** | Phase 10 verified & pushed on `feature/1.0.0` |
 | **Next Immediate Task** | Manual real-site QA (`QA_CHECKLIST.md`), capture store screenshots (`STORE_LISTING.md`), merge PR to `main` |
-| **Build Status** | PASS (`node scripts/build.mjs` → `dist/`, 538ms; `early.js` 3.9 KB, `engine.js` 59.8 KB) |
+| **Build Status** | PASS (`node scripts/build.mjs` → `dist/`, 580ms; `early.js` 3.9 KB, `engine.js` 60.6 KB) |
 | **Typecheck** | PASS (`tsc --noEmit`, 0 errors) |
 | **Lint** | PASS (`eslint .`, 0 errors, 0 warnings) |
 | **Format Check** | PASS (`prettier --check .`) |
@@ -143,7 +143,7 @@
 - Browser-restricted pages (`chrome://`, Chrome Web Store, PDF viewer internals) cannot be scripted by MV3 extensions.
 - Closed Shadow DOM roots cannot be inspected or styled externally.
 - Payment/CAPTCHA iframes are intentionally skipped (`isSensitiveIframeUrl`).
-- `early.js` payload measured at **4,015 bytes (3.9 KB)**; `engine.js` self-contained bundle measured at **61,260 bytes (59.8 KB)** (zero Rollup warnings).
+- `early.js` payload measured at **4,015 bytes (3.9 KB)**; `engine.js` self-contained bundle measured at **62,073 bytes (60.6 KB)** (zero Rollup warnings).
 
 ---
 
