@@ -79,6 +79,8 @@ class NoctraEngine {
   private lastPalette: ThemePalette | null = null;
   private statusMessage = '';
   private savedInlineStyles = new Map<HTMLElement, SavedStyleState>();
+  private transformQueue: Element[] = [];
+  private transformQueueSet = new Set<Element>();
   private rafHandle: number | null = null;
   private mediaQuery: MediaQueryList | null = null;
   private generation = 0;
@@ -324,10 +326,9 @@ class NoctraEngine {
     });
 
     if (mode !== 'conservative') {
-      for (const root of roots) {
-        if (root.isConnected) {
-          this.scheduleElementTransform(root, this.lastPalette, mode, this.generation);
-        }
+      const connected = roots.filter((r) => r.isConnected);
+      if (connected.length > 0) {
+        this.scheduleElementTransform(connected, this.lastPalette, mode, this.generation);
       }
     }
   }
@@ -414,22 +415,35 @@ class NoctraEngine {
   }
 
   private scheduleElementTransform(
-    root: Element | null,
+    roots: Element | Element[] | null,
     palette: ThemePalette,
     mode: TransformMode,
     runToken: number,
   ): void {
-    if (!root) return;
-    const queue: Element[] = [root];
+    if (!roots) return;
+    const list = Array.isArray(roots) ? roots : [roots];
+
+    for (const root of list) {
+      if (!root || this.transformQueueSet.has(root)) continue;
+      this.transformQueueSet.add(root);
+      this.transformQueue.push(root);
+    }
+
+    if (this.transformQueue.length === 0 || this.rafHandle !== null) return;
 
     const processBatch = () => {
-      if (runToken !== this.generation || !this.isActive) return;
+      if (runToken !== this.generation || !this.isActive) {
+        this.rafHandle = null;
+        return;
+      }
       const start = performance.now();
       const win = window;
 
-      while (queue.length > 0 && performance.now() - start < FRAME_BUDGET_MS) {
-        const el = queue.shift();
-        if (!el || SKIP_TAGS.has(el.tagName)) continue;
+      while (this.transformQueue.length > 0 && performance.now() - start < FRAME_BUDGET_MS) {
+        const el = this.transformQueue.shift();
+        if (!el) continue;
+        this.transformQueueSet.delete(el);
+        if (SKIP_TAGS.has(el.tagName)) continue;
         if (el.hasAttribute('data-sp-noctra') || el.hasAttribute(QR_ATTR)) continue;
 
         // Mixed-page safeguard: leave already-dark regions completely untouched.
@@ -447,20 +461,20 @@ class NoctraEngine {
         }
 
         for (const child of Array.from(el.children)) {
-          if (!SKIP_TAGS.has(child.tagName)) queue.push(child);
+          if (!SKIP_TAGS.has(child.tagName) && !this.transformQueueSet.has(child)) {
+            this.transformQueueSet.add(child);
+            this.transformQueue.push(child);
+          }
         }
       }
 
-      if (queue.length > 0) {
+      if (this.transformQueue.length > 0) {
         this.rafHandle = window.requestAnimationFrame(processBatch);
       } else {
         this.rafHandle = null;
       }
     };
 
-    if (this.rafHandle !== null) {
-      window.cancelAnimationFrame(this.rafHandle);
-    }
     this.rafHandle = window.requestAnimationFrame(processBatch);
   }
 
@@ -498,7 +512,7 @@ class NoctraEngine {
           const role = isElevated ? 'elevated' : el === document.body ? 'background' : 'surface';
           const mapped = transformColor(bgParsed, role, palette);
           nextBg();
-          el.style.setProperty('background-color', rgbaToCss(mapped));
+          el.style.setProperty('background-color', rgbaToCss(mapped), 'important');
         }
       }
 
@@ -507,7 +521,7 @@ class NoctraEngine {
         const nextGrad = transformGradientValue(style.backgroundImage, palette);
         if (nextGrad !== style.backgroundImage) {
           nextBg();
-          el.style.setProperty('background-image', nextGrad);
+          el.style.setProperty('background-image', nextGrad, 'important');
         }
       }
     }
@@ -518,7 +532,7 @@ class NoctraEngine {
       const backdrop = parseColor(palette.surface) ?? { r: 17, g: 24, b: 32, a: 1 };
       const mappedText = transformColor(fgParsed, 'text', palette, backdrop);
       nextBg();
-      el.style.setProperty('color', rgbaToCss(mappedText));
+      el.style.setProperty('color', rgbaToCss(mappedText), 'important');
     }
 
     // Borders (soften bright harsh borders).
@@ -552,6 +566,8 @@ class NoctraEngine {
       window.cancelAnimationFrame(this.rafHandle);
       this.rafHandle = null;
     }
+    this.transformQueue.length = 0;
+    this.transformQueueSet.clear();
 
     this.observer.runMuted(() => {
       for (const [el, saved] of this.savedInlineStyles) {

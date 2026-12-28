@@ -129,6 +129,20 @@ export class NoctraObserver {
       let stylesheetChanged = false;
 
       for (const mutation of mutations) {
+        if (mutation.type === 'attributes') {
+          const target = mutation.target;
+          if (
+            target instanceof Element &&
+            !isSpNoctraOwnedNode(target) &&
+            target !== document.documentElement &&
+            target !== document.body &&
+            this.pendingElements.size < MAX_PENDING_NODES
+          ) {
+            this.pendingElements.add(target);
+          }
+          continue;
+        }
+
         if (mutation.type !== 'childList') continue;
 
         for (const node of Array.from(mutation.addedNodes)) {
@@ -173,6 +187,8 @@ export class NoctraObserver {
     this.domObserver.observe(document.documentElement, {
       childList: true,
       subtree: true,
+      attributes: true,
+      attributeFilter: ['class'],
     });
   }
 
