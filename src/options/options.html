@@ -1,61 +1,308 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-spn-theme="midnight">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>SP Noctra — Settings</title>
-    <style>
-      :root {
-        --spn-base: #0b0f14;
-        --spn-surface: #111820;
-        --spn-border: #263241;
-        --spn-text: #e6edf3;
-        --spn-muted: #9aa9b8;
-      }
-
-      * {
-        box-sizing: border-box;
-      }
-
-      body {
-        margin: 0;
-        padding: 32px 24px;
-        background: var(--spn-base);
-        color: var(--spn-text);
-        font-family:
-          -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, Roboto, 'Helvetica Neue', Arial,
-          sans-serif;
-        font-size: 13px;
-        line-height: 1.45;
-      }
-
-      main {
-        max-width: 840px;
-        margin: 0 auto;
-        padding: 20px 24px;
-        background: var(--spn-surface);
-        border: 1px solid var(--spn-border);
-        border-radius: 10px;
-      }
-
-      h1 {
-        margin: 0 0 4px;
-        font-size: 22px;
-        font-weight: 600;
-        letter-spacing: -0.02em;
-      }
-
-      p {
-        margin: 0;
-        color: var(--spn-muted);
-      }
-    </style>
+    <link rel="stylesheet" href="./options.css" />
   </head>
   <body>
-    <main>
-      <h1 id="options-title">SP Noctra</h1>
-      <p id="options-tagline">Every website, beautifully dark.</p>
+    <main class="container">
+      <!-- Page Header -->
+      <header class="page-header">
+        <div class="brand-group">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 128 128" width="36" height="36" fill="none">
+              <defs>
+                <mask id="options-eclipse-mask">
+                  <rect width="128" height="128" fill="#ffffff" />
+                  <circle cx="76" cy="52" r="31" fill="#000000" />
+                </mask>
+              </defs>
+              <circle cx="64" cy="64" r="57" fill="#0B0F14" stroke="#263241" stroke-width="6" />
+              <circle cx="64" cy="64" r="41" fill="#111820" />
+              <circle
+                cx="60"
+                cy="66"
+                r="35"
+                fill="var(--spn-accent)"
+                mask="url(#options-eclipse-mask)"
+              />
+              <circle cx="76" cy="52" r="28" fill="#17212B" stroke="#263241" stroke-width="3" />
+            </svg>
+          </div>
+          <div>
+            <h1 id="options-title" class="page-title">SP Noctra</h1>
+            <p id="options-tagline" class="page-subtitle">Every website, beautifully dark.</p>
+          </div>
+        </div>
+        <span id="version-pill" class="pill">v1.0.0</span>
+      </header>
+
+      <!-- Global Feedback Banner -->
+      <div
+        id="feedback-banner"
+        class="feedback-banner"
+        role="status"
+        aria-live="polite"
+        hidden
+      ></div>
+
+      <!-- 1. Global Mode & Schedule -->
+      <section class="card" aria-labelledby="mode-section-title">
+        <div class="card-header">
+          <div>
+            <h2 id="mode-section-title" class="card-title">Global mode &amp; schedule</h2>
+            <p class="card-desc">
+              Choose how SP Noctra behaves by default. Per-site rules always take precedence.
+            </p>
+          </div>
+        </div>
+
+        <div
+          id="mode-group"
+          class="segmented"
+          role="radiogroup"
+          aria-labelledby="mode-section-title"
+        >
+          <button type="button" class="seg-btn" role="radio" data-mode="auto" aria-checked="true">
+            Auto
+          </button>
+          <button
+            type="button"
+            class="seg-btn"
+            role="radio"
+            data-mode="always"
+            aria-checked="false"
+          >
+            Always Dark
+          </button>
+          <button
+            type="button"
+            class="seg-btn"
+            role="radio"
+            data-mode="system"
+            aria-checked="false"
+          >
+            System
+          </button>
+          <button
+            type="button"
+            class="seg-btn"
+            role="radio"
+            data-mode="schedule"
+            aria-checked="false"
+          >
+            Schedule
+          </button>
+          <button type="button" class="seg-btn" role="radio" data-mode="off" aria-checked="false">
+            Off
+          </button>
+        </div>
+
+        <p id="mode-explanation" class="helper-text"></p>
+
+        <div class="schedule-row">
+          <div class="field">
+            <label for="schedule-start" class="field-label">Start time</label>
+            <input id="schedule-start" type="time" value="19:00" />
+          </div>
+          <div class="field">
+            <label for="schedule-end" class="field-label">End time</label>
+            <input id="schedule-end" type="time" value="07:00" />
+          </div>
+          <p id="schedule-summary" class="schedule-summary"></p>
+        </div>
+      </section>
+
+      <!-- 2. Default Theme & Eye Comfort -->
+      <section class="card" aria-labelledby="theme-section-title">
+        <div class="card-header">
+          <div>
+            <h2 id="theme-section-title" class="card-title">Default theme &amp; eye comfort</h2>
+            <p class="card-desc">
+              Applied live across open tabs without reload. Comfort sliders adjust theme colors
+              directly rather than applying a whole-page CSS filter.
+            </p>
+          </div>
+          <button id="comfort-reset" type="button" class="btn btn-ghost">Reset defaults</button>
+        </div>
+
+        <div id="theme-grid" class="theme-grid" role="radiogroup" aria-label="Default theme"></div>
+
+        <div class="sliders-grid">
+          <div class="slider-row">
+            <label for="slider-brightness" class="slider-label">
+              <span>Brightness</span>
+              <output id="val-brightness" class="slider-val" for="slider-brightness">100%</output>
+            </label>
+            <input id="slider-brightness" type="range" min="70" max="120" step="1" value="100" />
+          </div>
+
+          <div class="slider-row">
+            <label for="slider-contrast" class="slider-label">
+              <span>Contrast</span>
+              <output id="val-contrast" class="slider-val" for="slider-contrast">100%</output>
+            </label>
+            <input id="slider-contrast" type="range" min="75" max="125" step="1" value="100" />
+          </div>
+
+          <div class="slider-row">
+            <label for="slider-warmth" class="slider-label">
+              <span>Warmth</span>
+              <output id="val-warmth" class="slider-val" for="slider-warmth">0%</output>
+            </label>
+            <input id="slider-warmth" type="range" min="0" max="100" step="1" value="0" />
+          </div>
+
+          <div class="slider-row">
+            <label for="slider-dim-media" class="slider-label">
+              <span>Dim media (restores on hover)</span>
+              <output id="val-dim-media" class="slider-val" for="slider-dim-media">10%</output>
+            </label>
+            <input id="slider-dim-media" type="range" min="0" max="30" step="1" value="10" />
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Per-Site Rules Manager -->
+      <section class="card" aria-labelledby="rules-section-title">
+        <div class="card-header">
+          <div>
+            <h2 id="rules-section-title" class="card-title">Per-site rules</h2>
+            <p class="card-desc">
+              Remember site preferences indefinitely. Override mode or theme for any origin.
+            </p>
+          </div>
+          <span id="storage-status-pill" class="pill pill-muted">Synced</span>
+        </div>
+
+        <div class="rules-toolbar">
+          <input
+            id="rules-search"
+            type="search"
+            class="text-input"
+            placeholder="Search sites (e.g. example.com)…"
+            aria-label="Search site rules"
+          />
+          <button id="clear-rules-btn" type="button" class="btn btn-danger-ghost">
+            Clear all rules
+          </button>
+        </div>
+
+        <form id="add-rule-form" class="add-rule-form" novalidate>
+          <input
+            id="new-rule-origin"
+            type="text"
+            class="text-input"
+            placeholder="https://example.com"
+            aria-label="Origin URL to add"
+          />
+          <select id="new-rule-mode" class="select-input" aria-label="Mode for new rule">
+            <option value="never">Never Dark</option>
+            <option value="always">Always Dark</option>
+            <option value="auto">Auto</option>
+          </select>
+          <button type="submit" class="btn btn-primary">Add rule</button>
+        </form>
+
+        <div class="rules-table-wrap">
+          <table class="rules-table" aria-label="Per-site rules">
+            <thead>
+              <tr>
+                <th scope="col">Site</th>
+                <th scope="col">Detected</th>
+                <th scope="col">Mode override</th>
+                <th scope="col">Theme override</th>
+                <th scope="col" class="col-actions">Action</th>
+              </tr>
+            </thead>
+            <tbody id="rules-tbody"></tbody>
+          </table>
+          <p id="rules-empty" class="empty-state" hidden>No site rules yet.</p>
+        </div>
+      </section>
+
+      <!-- 4. Backup & Reset -->
+      <section class="card" aria-labelledby="backup-section-title">
+        <div class="card-header">
+          <div>
+            <h2 id="backup-section-title" class="card-title">Backup &amp; reset</h2>
+            <p class="card-desc">
+              Export or restore all settings and site rules as a local JSON file.
+            </p>
+          </div>
+        </div>
+
+        <div class="actions-row">
+          <button id="export-btn" type="button" class="btn btn-secondary">Export JSON</button>
+          <button id="import-btn" type="button" class="btn btn-secondary">Import JSON</button>
+          <input
+            id="import-file-input"
+            type="file"
+            accept=".json,application/json"
+            hidden
+            aria-label="Import settings JSON file"
+          />
+          <button id="reset-all-btn" type="button" class="btn btn-danger">
+            Reset all settings
+          </button>
+        </div>
+      </section>
+
+      <!-- 5. About, Privacy & Known Limitations -->
+      <section class="card" aria-labelledby="about-section-title">
+        <div class="card-header">
+          <div>
+            <h2 id="about-section-title" class="card-title">About &amp; privacy</h2>
+            <p id="privacy-summary" class="card-desc">
+              Everything runs locally in your browser. No tracking, no data leaves your device.
+            </p>
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-item">
+            <h3 class="about-heading">Keyboard shortcut</h3>
+            <p class="about-text">
+              Press <kbd class="kbd">Alt+Shift+D</kbd> to toggle SP Noctra on the active site
+              without reloading.
+            </p>
+            <button id="open-shortcuts-btn" type="button" class="link-btn">
+              Customize browser shortcut
+            </button>
+          </div>
+
+          <div class="about-item">
+            <h3 class="about-heading">Honest browser limitations</h3>
+            <ul class="limitations-list">
+              <li>
+                Internal browser pages (<code>chrome://</code>, Web Store, PDF viewer internals)
+                cannot be modified by Manifest V3 extensions.
+              </li>
+              <li>Closed Shadow DOM roots cannot be inspected or styled externally.</li>
+              <li>
+                Payment checkout and CAPTCHA iframes are intentionally left untouched to protect
+                security widgets and checkout flows.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
     </main>
+
+    <!-- Accessible Confirmation Dialog -->
+    <dialog id="confirm-dialog" class="confirm-dialog" aria-labelledby="confirm-title">
+      <form method="dialog" class="dialog-body">
+        <h3 id="confirm-title" class="dialog-title">Confirm action</h3>
+        <p id="confirm-message" class="dialog-message"></p>
+        <div class="dialog-actions">
+          <button value="cancel" class="btn btn-ghost">Cancel</button>
+          <button id="confirm-accept-btn" value="confirm" class="btn btn-danger">Confirm</button>
+        </div>
+      </form>
+    </dialog>
+
     <script type="module" src="./options.ts"></script>
   </body>
 </html>
