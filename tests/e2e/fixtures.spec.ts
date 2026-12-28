@@ -193,6 +193,57 @@ test('CSS variables and gradients/overlays transform without breaking sticky lay
   await gradPage.close();
 });
 
+test('multiple simultaneous dynamic sibling cards all transform with readable contrast', async () => {
+  const page = await ext.context.newPage();
+  await page.goto(`${server.baseUrl}/spa-dynamic.html`, { waitUntil: 'networkidle' });
+  await page.waitForSelector('html[data-sp-noctra-active="full"]', { timeout: 5_000 });
+
+  await page.evaluate(() => {
+    const feed = document.getElementById('feed')!;
+    const makeCard = (id: string, bg: string, fg: string, text: string) => {
+      const el = document.createElement('div');
+      el.id = id;
+      el.setAttribute('style', `background-color: ${bg} !important; color: ${fg}; padding: 12px;`);
+      el.textContent = text;
+      return el;
+    };
+    feed.appendChild(makeCard('dyn-header', '#ffffff', '#111827', 'Confirm email header'));
+    feed.appendChild(makeCard('dyn-badge', '#dcfce7', '#047857', '278662'));
+    feed.appendChild(makeCard('dyn-body', '#ffffff', '#1f2937', 'Message body content'));
+  });
+
+  await page.waitForTimeout(350);
+
+  const results = await page.evaluate(() =>
+    ['dyn-header', 'dyn-badge', 'dyn-body'].map((id) => {
+      const el = document.getElementById(id)!;
+      const cs = getComputedStyle(el);
+      return { id, bg: cs.backgroundColor, color: cs.color };
+    }),
+  );
+
+  for (const r of results) {
+    expect(getRelativeLuminance(parseColor(r.bg)!), `${r.id} bg ${r.bg}`).toBeLessThan(0.15);
+    expect(measureCssContrast(r.color, r.bg), `${r.id} contrast`).toBeGreaterThanOrEqual(4.5);
+  }
+
+  await page.close();
+});
+
+test('popup fits cleanly without vertical scrollbar', async () => {
+  const popupPage = await ext.context.newPage();
+  await popupPage.goto(`chrome-extension://${ext.extensionId}/popup/popup.html`, {
+    waitUntil: 'networkidle',
+  });
+  await popupPage.waitForTimeout(150);
+
+  const height = await popupPage.evaluate(
+    () => document.querySelector('.popup')!.getBoundingClientRect().height,
+  );
+  expect(height).toBeLessThanOrEqual(590);
+  await popupPage.close();
+});
+
 test('toggling site off restores exact original page styles without reload', async () => {
   const page = await ext.context.newPage();
   await page.goto(`${server.baseUrl}/light.html`, { waitUntil: 'networkidle' });
