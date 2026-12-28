@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <defs>
+    <mask id="eclipse-cut">
+      <rect width="128" height="128" fill="#ffffff" />
+      <circle cx="76" cy="52" r="31" fill="#000000" />
+    </mask>
+  </defs>
+  <!-- Base dark canvas disc with subtle border for light & dark toolbars -->
+  <circle cx="64" cy="64" r="57" fill="#0B0F14" stroke="#263241" stroke-width="6" />
+  <!-- Secondary layered depth plane -->
+  <circle cx="64" cy="64" r="41" fill="#111820" />
+  <!-- Primary eclipse crescent accent -->
+  <circle cx="60" cy="66" r="35" fill="#6EA8FE" mask="url(#eclipse-cut)" />
+  <!-- Overlapping elevated dark layer forming the eclipse shadow -->
+  <circle cx="76" cy="52" r="28" fill="#17212B" stroke="#263241" stroke-width="3" />
+</svg>
