@@ -6,8 +6,8 @@
 **Version Target:** `1.0.0`  
 **Active Branch:** `feature/1.0.0`  
 **Last Updated:** 2026-12-28  
-**Current Phase:** Phase 7 Complete — Ready for Phase 8  
-**Active File:** None *(next: Phase 8 — Background orchestration `service-worker.ts`, `scheduler.ts`, `icon-manager.ts`, `menus-commands.ts`)*  
+**Current Phase:** Phase 8 Complete — Ready for Phase 9  
+**Active File:** None *(next: Phase 9 — Site adapters registry `src/adapters/*` & polish)*  
 
 ---
 
@@ -15,10 +15,10 @@
 
 | Field | Status |
 | :--- | :--- |
-| **Phase** | Phase 7 / 10 Complete |
-| **Currently Working On** | Phase 7 verification complete & pushed on `feature/1.0.0` |
-| **Next Immediate Task** | Phase 8: Service worker router, schedule alarms, dynamic toolbar icon/badge, context menu & `Alt+Shift+D` command |
-| **Build Status** | PASS (`node scripts/build.mjs` → `dist/`, 533ms; `early.js` 3.9 KB, `engine.js` 57.4 KB) |
+| **Phase** | Phase 8 / 10 Complete |
+| **Currently Working On** | Phase 8 verification complete & pushed on `feature/1.0.0` |
+| **Next Immediate Task** | Phase 9: Curated minimal site-adapter registry & visual/performance polish |
+| **Build Status** | PASS (`node scripts/build.mjs` → `dist/`, 552ms; `early.js` 3.9 KB, `engine.js` 57.4 KB) |
 | **Typecheck** | PASS (`tsc --noEmit`, 0 errors) |
 | **Lint** | PASS (`eslint .`, 0 errors, 0 warnings) |
 | **Format Check** | PASS (`prettier --check .`) |
@@ -86,6 +86,12 @@
 ### Phase 7 — Options Page & Per-Site Rules Manager (`feature/1.0.0`)
 - [x] `src/options/options.html`, `options.css`, `options.ts` — full-tab active-theme-mirrored settings experience with global mode segmented control, schedule time pickers (with midnight-wrap summary), 4-theme swatch picker, live eye-comfort sliders + Reset, searchable per-site rules manager (add rule form, cached detection badge, inline mode/theme overrides, delete, confirmed clear-all), sync/local storage status pill, JSON export/import with validation banners, themed `<dialog>` confirmation modal, confirmed reset-all, About/privacy summary, shortcut link, and honest browser limitations list.
 
+### Phase 8 — Background Orchestration (`feature/1.0.0`)
+- [x] `src/background/icon-manager.ts` — dynamic per-tab PNG icon state (`active` / `inactive` / `disabled`) + honest tooltip updates & `deriveIconState()`.
+- [x] `src/background/scheduler.ts` — exact `chrome.alarms` boundary scheduler supporting overnight midnight-spanning windows.
+- [x] `src/background/menus-commands.ts` — minimal `"Toggle SP Noctra on this site"` context menu (idempotent registration) and `Alt+Shift+D` (`toggle-site`) keyboard command wiring.
+- [x] `src/background/service-worker.ts` — MV3 lifecycle migrations (`onInstalled`, `onStartup`), `storage.onChanged` alarm sync, `tabs.onActivated`/`onUpdated` icon sync, validated typed message router, and live cross-tab state broadcasts.
+
 ---
 
 ## 3. Phase Progress Checklist
@@ -97,7 +103,7 @@
 - [x] **Phase 5:** Dynamic content (`MutationObserver`), open Shadow DOM, iframes & `adoptedStyleSheets`
 - [x] **Phase 6:** Popup UI (`360px`)
 - [x] **Phase 7:** Options page, searchable site rules manager, JSON export/import & reset
-- [ ] **Phase 8:** Background orchestration (modes, schedule alarms, shortcut, icon states, context menu)
+- [x] **Phase 8:** Background orchestration (modes, schedule alarms, shortcut, icon states, context menu)
 - [ ] **Phase 9:** Curated minimal site adapters & visual/performance polish
 - [ ] **Phase 10:** Playwright E2E fixture tests, `README.md`, `PRIVACY.md`, `QA_CHECKLIST.md`, `STORE_LISTING.md` & `.zip` package
 
@@ -128,4 +134,4 @@
 
 ## 6. Session Log
 
-- **2026-12-28:** Completed Phase 7 (`options.html`, `options.css`, `options.ts` with schedule pickers, searchable rules manager, JSON export/import, themed `<dialog>` confirmation, and About/limitations); 62/62 unit tests, typecheck, lint, format:check, and build passing.
+- **2026-12-28:** Completed Phase 8 (`icon-manager.ts`, `scheduler.ts`, `menus-commands.ts`, `service-worker.ts`); 62/62 unit tests, typecheck, lint, format:check, and build passing.
