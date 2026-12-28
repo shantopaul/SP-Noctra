@@ -6,8 +6,8 @@
 **Version Target:** `1.0.0`  
 **Active Branch:** `feature/1.0.0`  
 **Last Updated:** 2026-12-28  
-**Current Phase:** Phase 3 Complete — Ready for Phase 4  
-**Active File:** None *(next: Phase 4 — `early.ts`, `css-vars.ts`, `style-generator.ts`, `media-guard.ts`, `engine.ts`)*  
+**Current Phase:** Phase 4 Complete — Ready for Phase 5  
+**Active File:** None *(next: Phase 5 — `src/content/observer.ts`, `src/content/shadow-iframe.ts`)*  
 
 ---
 
@@ -15,14 +15,14 @@
 
 | Field | Status |
 | :--- | :--- |
-| **Phase** | Phase 3 / 10 Complete |
-| **Currently Working On** | Phase 3 verification complete & pushed on `feature/1.0.0` |
-| **Next Immediate Task** | Phase 4: Zero-white-flash injector, CSS variable overrides, layered style generator, media guard & engine orchestrator |
-| **Build Status** | PASS (`node scripts/build.mjs` → `dist/`, 279ms) |
+| **Phase** | Phase 4 / 10 Complete |
+| **Currently Working On** | Phase 4 verification complete & pushed on `feature/1.0.0` |
+| **Next Immediate Task** | Phase 5: Budgeted `MutationObserver`, SPA route hooks, open Shadow DOM, `adoptedStyleSheets` & iframe theming |
+| **Build Status** | PASS (`node scripts/build.mjs` → `dist/`, 439ms; `early.js` 3.9 KB, `engine.js` 48.4 KB) |
 | **Typecheck** | PASS (`tsc --noEmit`, 0 errors) |
 | **Lint** | PASS (`eslint .`, 0 errors, 0 warnings) |
 | **Format Check** | PASS (`prettier --check .`) |
-| **Unit Tests** | PASS (`vitest run`: 8 files, 51 / 51 tests passed) |
+| **Unit Tests** | PASS (`vitest run`: 9 files, 57 / 57 tests passed) |
 | **ZIP Package** | PASS (Phase 1 verified `SP-Noctra-v1.0.0.zip`) |
 | **Blockers** | None |
 
@@ -64,6 +64,14 @@
 - [x] `src/content/region-classifier.ts` — pure `classifyRegionLuminance()` + `markMixedRegions()` / `clearRegionMarkers()` tagging only light regions on `mixed` pages while leaving already-dark regions untouched.
 - [x] `tests/unit/detector.test.ts` — 11 tests covering pure light, pure dark, mixed (dark header & dark canvas + light cards), low-confidence fallback, region luminance compositing, and sanitizer injection defense.
 
+### Phase 4 — Zero-White-Flash Injector & Transformation Engine (`feature/1.0.0`)
+- [x] `src/content/early.ts` — ultra-tiny `document_start` bootstrap (`early.js` **4,015 bytes**) painting dark base before first paint, checking `storage.local` settings/cache to immediately lift on disabled or cached-dark sites.
+- [x] `src/content/css-vars.ts` — semantic CSS custom property discovery & safe override generator (cross-origin safe, skips `--spn-*` and unresolved `var()` references).
+- [x] `src/content/style-generator.ts` — layered CSS generator for `full`, `mixed`, and `conservative` modes with zero `invert()` / zero `html`/`body` filters, `@media not print`, `forced-colors` opt-out, links/forms/autofill/tables/code/modals/scrollbars/focus/selection, individual media dimming with hover restore, logo/QR/bg-scrim rules.
+- [x] `src/content/media-guard.ts` — non-destructive protection for `<img>`/`<video>`/`<picture>`/`<canvas>`, background-image scrim heuristic, strict monochrome dark SVG logo rescue (preserving multi-color logos & charts), explicit dark logo chip, and white QR/barcode plates.
+- [x] `src/content/engine.ts` — full reversible lifecycle orchestrator (`engine.js` **49,569 bytes**) with `requestAnimationFrame`-budgeted transforms, exact inline style snapshot/restore `teardown()`, `bfcache` (`pageshow`), system-theme live listener, typed messaging, and origin cache updates.
+- [x] `tests/unit/style-generator.test.ts` — 6 tests verifying CSS safety, media-dim toggle, mixed/conservative scoping, semantic variable role inference, and sanitizer rejection.
+
 ---
 
 ## 3. Phase Progress Checklist
@@ -71,7 +79,7 @@
 - [x] **Phase 1:** Project scaffold, manifest, build pipeline & icons
 - [x] **Phase 2:** Shared types, schema migrations, themes, color engine & unit tests
 - [x] **Phase 3:** Smart light/dark/mixed detection engine & region classifier
-- [ ] **Phase 4:** Zero-white-flash injector, layered transform engine & media guard
+- [x] **Phase 4:** Zero-white-flash injector, layered transform engine & media guard
 - [ ] **Phase 5:** Dynamic content (`MutationObserver`), open Shadow DOM, iframes & `adoptedStyleSheets`
 - [ ] **Phase 6:** Popup UI (`360px`)
 - [ ] **Phase 7:** Options page, searchable site rules manager, JSON export/import & reset
@@ -100,10 +108,10 @@
 - Browser-restricted pages (`chrome://`, Chrome Web Store, PDF viewer internals) cannot be scripted by MV3 extensions.
 - Closed Shadow DOM roots cannot be inspected or styled externally.
 - Payment/CAPTCHA iframes are intentionally skipped (`isSensitiveIframeUrl`).
-- Rollup emits an expected `Generated an empty chunk` notice for Phase 1 `early.ts` / `engine.ts` no-op scaffolds until Phases 3–4 land.
+- `early.js` payload measured at **4,015 bytes (3.9 KB)**; `engine.js` self-contained bundle measured at **49,569 bytes (48.4 KB)** (zero Rollup warnings).
 
 ---
 
 ## 6. Session Log
 
-- **2026-12-28:** Completed Phase 1 & Phase 2 on `feature/1.0.0` and pushed. Completed Phase 3 (`sanitize.ts`, `detector.ts`, `region-classifier.ts`, `detector.test.ts`); 51/51 unit tests, typecheck, lint, format:check, and build passing.
+- **2026-12-28:** Completed Phase 4 (`early.ts`, `css-vars.ts`, `style-generator.ts`, `media-guard.ts`, `engine.ts`, `style-generator.test.ts`). Measured `early.js` at 3.9 KB and `engine.js` at 48.4 KB; 57/57 unit tests, typecheck, lint, format:check, and build passing.
