@@ -1,62 +1,166 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-spn-theme="midnight">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>SP Noctra</title>
-    <style>
-      :root {
-        --spn-base: #0b0f14;
-        --spn-surface: #111820;
-        --spn-border: #263241;
-        --spn-text: #e6edf3;
-        --spn-muted: #9aa9b8;
-        --spn-accent: #6ea8fe;
-      }
-
-      * {
-        box-sizing: border-box;
-      }
-
-      body {
-        width: 360px;
-        margin: 0;
-        padding: 16px;
-        background: var(--spn-base);
-        color: var(--spn-text);
-        font-family:
-          -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, Roboto, 'Helvetica Neue', Arial,
-          sans-serif;
-        font-size: 13px;
-        line-height: 1.45;
-      }
-
-      .card {
-        padding: 12px 14px;
-        background: var(--spn-surface);
-        border: 1px solid var(--spn-border);
-        border-radius: 10px;
-      }
-
-      h1 {
-        margin: 0 0 2px;
-        font-size: 16px;
-        font-weight: 600;
-        letter-spacing: -0.015em;
-      }
-
-      p {
-        margin: 0;
-        color: var(--spn-muted);
-        font-size: 11.5px;
-      }
-    </style>
+    <link rel="stylesheet" href="./popup.css" />
   </head>
   <body>
-    <header class="card">
-      <h1 id="brand-title">SP Noctra</h1>
-      <p id="brand-tagline">Every website, beautifully dark.</p>
-    </header>
+    <div class="popup">
+      <!-- Brand Header -->
+      <header class="brand-header">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 128 128" width="26" height="26" fill="none">
+            <defs>
+              <mask id="popup-eclipse-mask">
+                <rect width="128" height="128" fill="#ffffff" />
+                <circle cx="76" cy="52" r="31" fill="#000000" />
+              </mask>
+            </defs>
+            <circle cx="64" cy="64" r="57" fill="#0B0F14" stroke="#263241" stroke-width="6" />
+            <circle cx="64" cy="64" r="41" fill="#111820" />
+            <circle
+              cx="60"
+              cy="66"
+              r="35"
+              fill="var(--spn-accent)"
+              mask="url(#popup-eclipse-mask)"
+            />
+            <circle cx="76" cy="52" r="28" fill="#17212B" stroke="#263241" stroke-width="3" />
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <h1 id="brand-title" class="brand-title">SP Noctra</h1>
+          <p id="brand-tagline" class="brand-tagline">Every website, beautifully dark.</p>
+        </div>
+      </header>
+
+      <!-- Current Site Card & Main Toggle -->
+      <section class="card site-card" aria-label="Current site status">
+        <div class="site-row">
+          <span id="site-host" class="site-host" title="">—</span>
+          <span id="state-chip" class="state-chip chip-pending" role="status" aria-live="polite"
+            >Ready</span
+          >
+        </div>
+        <p id="status-note" class="status-note" aria-live="polite">Checking current page…</p>
+
+        <button
+          id="site-toggle"
+          type="button"
+          class="site-toggle"
+          role="switch"
+          aria-checked="false"
+        >
+          <span id="site-toggle-label" class="toggle-label">Active on this site</span>
+          <span class="toggle-track" aria-hidden="true">
+            <span class="toggle-thumb"></span>
+          </span>
+        </button>
+      </section>
+
+      <!-- Global Mode Segmented Control -->
+      <section class="section" aria-labelledby="mode-heading">
+        <h2 id="mode-heading" class="section-heading">Mode</h2>
+        <div id="mode-group" class="segmented" role="radiogroup" aria-labelledby="mode-heading">
+          <button type="button" class="seg-btn" role="radio" data-mode="auto" aria-checked="true">
+            Auto
+          </button>
+          <button
+            type="button"
+            class="seg-btn"
+            role="radio"
+            data-mode="always"
+            aria-checked="false"
+          >
+            Always
+          </button>
+          <button
+            type="button"
+            class="seg-btn"
+            role="radio"
+            data-mode="system"
+            aria-checked="false"
+          >
+            System
+          </button>
+          <button
+            type="button"
+            class="seg-btn"
+            role="radio"
+            data-mode="schedule"
+            aria-checked="false"
+          >
+            Schedule
+          </button>
+          <button type="button" class="seg-btn" role="radio" data-mode="off" aria-checked="false">
+            Off
+          </button>
+        </div>
+      </section>
+
+      <!-- Theme Swatch Picker -->
+      <section class="section" aria-labelledby="theme-heading">
+        <h2 id="theme-heading" class="section-heading">Theme</h2>
+        <div
+          id="theme-grid"
+          class="theme-grid"
+          role="radiogroup"
+          aria-labelledby="theme-heading"
+        ></div>
+      </section>
+
+      <!-- Eye Comfort Controls -->
+      <section class="card comfort-card" aria-labelledby="comfort-heading">
+        <div class="section-row">
+          <h2 id="comfort-heading" class="section-heading">Eye comfort</h2>
+          <button id="comfort-reset" type="button" class="link-btn">Reset</button>
+        </div>
+
+        <div class="slider-row">
+          <label for="slider-brightness" class="slider-label">
+            <span id="label-brightness">Brightness</span>
+            <output id="val-brightness" class="slider-val" for="slider-brightness">100%</output>
+          </label>
+          <input id="slider-brightness" type="range" min="70" max="120" step="1" value="100" />
+        </div>
+
+        <div class="slider-row">
+          <label for="slider-contrast" class="slider-label">
+            <span id="label-contrast">Contrast</span>
+            <output id="val-contrast" class="slider-val" for="slider-contrast">100%</output>
+          </label>
+          <input id="slider-contrast" type="range" min="75" max="125" step="1" value="100" />
+        </div>
+
+        <div class="slider-row">
+          <label for="slider-warmth" class="slider-label">
+            <span id="label-warmth">Warmth</span>
+            <output id="val-warmth" class="slider-val" for="slider-warmth">0%</output>
+          </label>
+          <input id="slider-warmth" type="range" min="0" max="100" step="1" value="0" />
+        </div>
+
+        <div class="slider-row">
+          <label for="slider-dim-media" class="slider-label">
+            <span id="label-dim-media">Dim media</span>
+            <output id="val-dim-media" class="slider-val" for="slider-dim-media">10%</output>
+          </label>
+          <input id="slider-dim-media" type="range" min="0" max="30" step="1" value="10" />
+        </div>
+      </section>
+
+      <!-- Error / Feedback Banner (hidden when empty) -->
+      <p id="error-banner" class="error-banner" role="alert" hidden></p>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <button id="open-options" type="button" class="link-btn footer-link">All settings</button>
+        <kbd id="shortcut-hint" class="kbd-hint">Alt+Shift+D</kbd>
+      </footer>
+    </div>
+
     <script type="module" src="./popup.ts"></script>
   </body>
 </html>
