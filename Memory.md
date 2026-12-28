@@ -23,8 +23,8 @@
 | **Lint** | PASS (`eslint .`, 0 errors, 0 warnings) |
 | **Format Check** | PASS (`prettier --check .`) |
 | **Unit Tests** | PASS (`vitest run`: 11 files, 65 / 65 tests passed) |
-| **E2E Tests** | PASS (`playwright test`: 7 / 7 Chromium fixture tests passed in 9.8s) |
-| **ZIP Package** | PASS (`SP-Noctra-v1.0.0.zip`, 25 files, 80.8 KB) |
+| **E2E Tests** | PASS (`playwright test`: 9 / 9 Chromium fixture tests passed in 11.5s) |
+| **ZIP Package** | PASS (`SP-Noctra-v1.0.0.zip`, 25 files, 81.0 KB) |
 | **Blockers** | None |
 
 ---
@@ -149,4 +149,4 @@
 
 ## 6. Session Log
 
-- **2026-12-28:** Completed Phase 10 (9 fixtures, Playwright E2E suite, synchronous `earlyStyle.disabled` bug fix, `README.md`, `PRIVACY.md`, `QA_CHECKLIST.md`, `STORE_LISTING.md`, and `SP-Noctra-v1.0.0.zip` 80.8 KB). All 65 unit tests + 7 E2E tests + typecheck + lint + format:check + build passing.
+- **2026-12-28:** Real-site QA fix from user screenshots on `otp.haiproxy.top`: replaced cancelling rAF queue with persistent deduplicated `transformQueue` in `engine.ts`, added `!important` inline priority for computed light overrides (fully restored on teardown), observed dynamic `class` mutations in `observer.ts`, tightened popup vertical spacing to eliminate scrollbar, and added 2 E2E regression tests. All 65 unit + 9 E2E tests passing.
