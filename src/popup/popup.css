@@ -37,8 +37,8 @@ body {
 .popup {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 14px 16px 12px;
+  gap: 9px;
+  padding: 11px 14px 10px;
 }
 
 /* Header */
@@ -79,7 +79,7 @@ body {
 
 /* Cards & Sections */
 .card {
-  padding: 12px;
+  padding: 9px 11px;
   background: var(--spn-surface);
   border: 1px solid var(--spn-border);
   border-radius: 10px;
@@ -185,7 +185,7 @@ body {
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  padding: 9px 11px;
+  padding: 7px 10px;
   background: var(--spn-elevated);
   border: 1px solid var(--spn-border);
   border-radius: 8px;
@@ -331,13 +331,13 @@ body {
 .comfort-card {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 
 .slider-row {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 2px;
 }
 
 .slider-label {
