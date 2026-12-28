@@ -1,3 +1,5 @@
+import { findMatchingAdapter } from '../adapters/registry';
+import type { SiteAdapter } from '../adapters/types';
 import { getRelativeLuminance } from '../shared/color/contrast';
 import { rgbaToCss } from '../shared/color/convert';
 import { transformGradientValue, transformShadowValue } from '../shared/color/gradient';
@@ -38,6 +40,7 @@ const EARLY_STYLE_ID = 'sp-noctra-early-style';
 const EARLY_ATTR = 'data-sp-noctra-early';
 const BASE_STYLE_ID = 'sp-noctra-base-style';
 const VARS_STYLE_ID = 'sp-noctra-vars-style';
+const ADAPTER_STYLE_ID = 'sp-noctra-adapter-style';
 
 const SKIP_TAGS = new Set([
   'SCRIPT',
@@ -81,9 +84,11 @@ class NoctraEngine {
   private generation = 0;
   private observer: NoctraObserver;
   private shadowIframe = new ShadowIframeManager();
+  private adapter: SiteAdapter | null = null;
 
   constructor() {
     this.origin = normalizeOrigin(window.location.href);
+    this.adapter = findMatchingAdapter(window.location.href);
     this.observer = new NoctraObserver({
       onSubtreeAdded: (roots) => this.handleDynamicSubtrees(roots),
       onReevaluateNeeded: () => void this.evaluate(),
@@ -224,7 +229,9 @@ class NoctraEngine {
     this.lastPalette = palette;
 
     let transformMode: TransformMode;
-    if (modeDecision.forceAlways) {
+    if (this.adapter?.preferredMode) {
+      transformMode = this.adapter.preferredMode;
+    } else if (modeDecision.forceAlways) {
       transformMode = 'full';
     } else if (detection.classification === 'mixed') {
       transformMode = 'mixed';
@@ -239,6 +246,7 @@ class NoctraEngine {
     this.observer.runMuted(() => {
       baseCss = this.injectBaseStyle(transformMode, palette, comfort.dimMedia);
       this.injectVarsStyle(transformMode, palette);
+      this.injectAdapterStyle(palette);
       this.shadowIframe.syncDocumentConstructableSheet(document, baseCss);
       document.documentElement.setAttribute(ACTIVE_ATTR, transformMode);
       this.removeEarlyLayer();
@@ -347,6 +355,43 @@ class NoctraEngine {
     }
   }
 
+  private injectAdapterStyle(palette: ThemePalette): void {
+    const existing = document.getElementById(ADAPTER_STYLE_ID) as HTMLStyleElement | null;
+    const extraCss = this.adapter?.getExtraCss?.(palette);
+    if (!extraCss) {
+      existing?.remove();
+      return;
+    }
+
+    const wrapped = [
+      '@media not print {',
+      '  @media not (forced-colors: active) {',
+      extraCss,
+      '  }',
+      '}',
+    ].join('\n');
+
+    const el = existing ?? document.createElement('style');
+    el.id = ADAPTER_STYLE_ID;
+    el.setAttribute('data-sp-noctra', 'adapter');
+    el.textContent = wrapped;
+    if (!existing) {
+      (document.head ?? document.documentElement).appendChild(el);
+    }
+  }
+
+  private isInsideProtectedAdapterSubtree(el: Element): boolean {
+    const selectors = this.adapter?.protectedSelectors;
+    if (!selectors || selectors.length === 0) return false;
+    return selectors.some((sel) => {
+      try {
+        return el.closest(sel) !== null;
+      } catch {
+        return false;
+      }
+    });
+  }
+
   private saveInlineStyle(el: HTMLElement): void {
     if (this.savedInlineStyles.has(el)) return;
     this.savedInlineStyles.set(el, {
@@ -376,6 +421,11 @@ class NoctraEngine {
 
         // Mixed-page safeguard: leave already-dark regions completely untouched.
         if (mode === 'mixed' && el.getAttribute(REGION_ATTR) === 'dark') {
+          continue;
+        }
+
+        // Adapter safeguard: preserve canvas editors, map panes, and protected widgets.
+        if (this.isInsideProtectedAdapterSubtree(el)) {
           continue;
         }
 
@@ -507,6 +557,7 @@ class NoctraEngine {
 
       document.getElementById(BASE_STYLE_ID)?.remove();
       document.getElementById(VARS_STYLE_ID)?.remove();
+      document.getElementById(ADAPTER_STYLE_ID)?.remove();
       document.documentElement?.removeAttribute(ACTIVE_ATTR);
     });
 
