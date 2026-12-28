@@ -206,8 +206,21 @@ class NoctraEngine {
       this.teardown();
     }
 
-    // Run weighted multi-signal detection before dropping early provisional dark layer.
-    const detection = detectDocumentTheme(document);
+    // Temporarily disable early provisional layer synchronously so detection reads the site's
+    // true computed colors without yielding a frame (zero white flash).
+    const earlyStyle = document.getElementById(EARLY_STYLE_ID) as HTMLStyleElement | null;
+    if (earlyStyle) {
+      earlyStyle.disabled = true;
+    }
+
+    let detection: DetectionResult;
+    try {
+      detection = detectDocumentTheme(document);
+    } finally {
+      if (earlyStyle && earlyStyle.isConnected) {
+        earlyStyle.disabled = false;
+      }
+    }
     if (runToken !== this.generation) return;
     this.lastDetection = detection;
 
