@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <defs>
+    <mask id="eclipse-cut-disabled">
+      <rect width="128" height="128" fill="#ffffff" />
+      <circle cx="76" cy="52" r="31" fill="#000000" />
+    </mask>
+  </defs>
+  <!-- Dimmed base disc -->
+  <circle cx="64" cy="64" r="57" fill="#14171C" stroke="#2B313A" stroke-width="6" />
+  <!-- Subtle dim crescent -->
+  <circle cx="60" cy="66" r="35" fill="#5A636E" mask="url(#eclipse-cut-disabled)" />
+  <!-- Inner dark layer -->
+  <circle cx="76" cy="52" r="28" fill="#1A1F26" />
+  <!-- Diagonal slash with knockout halo for clarity at 16px -->
+  <line x1="28" y1="100" x2="100" y2="28" stroke="#14171C" stroke-width="18" stroke-linecap="round" />
+  <line x1="28" y1="100" x2="100" y2="28" stroke="#9AA4B2" stroke-width="8" stroke-linecap="round" />
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <defs>
+    <mask id="eclipse-cut-inactive">
+      <rect width="128" height="128" fill="#ffffff" />
+      <circle cx="76" cy="52" r="31" fill="#000000" />
+    </mask>
+  </defs>
+  <!-- Base muted disc -->
+  <circle cx="64" cy="64" r="57" fill="#111820" stroke="#2E3640" stroke-width="6" />
+  <!-- Secondary layered plane -->
+  <circle cx="64" cy="64" r="41" fill="#161C24" />
+  <!-- Muted slate eclipse crescent -->
+  <circle cx="60" cy="66" r="35" fill="#8A96A3" mask="url(#eclipse-cut-inactive)" />
+  <!-- Overlapping inner layer -->
+  <circle cx="76" cy="52" r="28" fill="#1C242E" stroke="#2E3640" stroke-width="3" />
+</svg>
