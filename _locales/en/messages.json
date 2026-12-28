@@ -1,0 +1,38 @@
+{
+  "extName": {
+    "message": "SP Noctra",
+    "description": "Exact product name shown in the browser and Extensions page."
+  },
+  "extShortName": {
+    "message": "SP Noctra",
+    "description": "Short product name."
+  },
+  "extDescription": {
+    "message": "Automatically turns light-only websites into a premium dark mode. Zero white flash, smart detection, images untouched.",
+    "description": "Chrome Web Store short description."
+  },
+  "extTagline": {
+    "message": "Every website, beautifully dark.",
+    "description": "Primary brand tagline."
+  },
+  "actionTitle": {
+    "message": "SP Noctra — Toggle dark mode on this site",
+    "description": "Toolbar button tooltip."
+  },
+  "commandToggleSite": {
+    "message": "Toggle SP Noctra on the current site",
+    "description": "Description for the Alt+Shift+D keyboard shortcut."
+  },
+  "contextMenuToggle": {
+    "message": "Toggle SP Noctra on this site",
+    "description": "Context menu item label."
+  },
+  "optionsTitle": {
+    "message": "SP Noctra — Settings",
+    "description": "Document title for the options page."
+  },
+  "popupTitle": {
+    "message": "SP Noctra",
+    "description": "Document title for the popup."
+  }
+}
