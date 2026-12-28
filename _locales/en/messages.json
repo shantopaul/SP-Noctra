@@ -34,5 +34,81 @@
   "popupTitle": {
     "message": "SP Noctra",
     "description": "Document title for the popup."
+  },
+  "popupSiteToggleOn": {
+    "message": "Active on this site",
+    "description": "Toggle label when enabled for the current site."
+  },
+  "popupSiteToggleOff": {
+    "message": "Disabled on this site",
+    "description": "Toggle label when turned off for the current site."
+  },
+  "popupSiteToggleAuto": {
+    "message": "Auto for this site",
+    "description": "Toggle label when following Auto detection."
+  },
+  "popupSiteRestricted": {
+    "message": "Restricted browser page — cannot be themed.",
+    "description": "Shown on chrome://, Web Store, or PDF pages."
+  },
+  "popupModeLabel": {
+    "message": "Mode",
+    "description": "Section heading for global mode control."
+  },
+  "popupThemeLabel": {
+    "message": "Theme",
+    "description": "Section heading for theme swatches."
+  },
+  "popupComfortLabel": {
+    "message": "Eye comfort",
+    "description": "Section heading for comfort sliders."
+  },
+  "popupReset": {
+    "message": "Reset",
+    "description": "Reset eye comfort sliders to defaults."
+  },
+  "popupBrightness": {
+    "message": "Brightness",
+    "description": "Brightness slider label."
+  },
+  "popupContrast": {
+    "message": "Contrast",
+    "description": "Contrast slider label."
+  },
+  "popupWarmth": {
+    "message": "Warmth",
+    "description": "Warmth slider label."
+  },
+  "popupDimMedia": {
+    "message": "Dim media",
+    "description": "Media dimming slider label."
+  },
+  "popupAllSettings": {
+    "message": "All settings",
+    "description": "Footer link to open the Options page."
+  },
+  "popupChipLight": {
+    "message": "Light",
+    "description": "Detection chip label for light sites."
+  },
+  "popupChipDark": {
+    "message": "Already Dark",
+    "description": "Detection chip label for already-dark sites."
+  },
+  "popupChipMixed": {
+    "message": "Mixed",
+    "description": "Detection chip label for mixed sites."
+  },
+  "popupChipLowConf": {
+    "message": "Low Confidence",
+    "description": "Detection chip label for low confidence detection."
+  },
+  "popupChipRestricted": {
+    "message": "Restricted",
+    "description": "Detection chip label for browser-restricted pages."
+  },
+  "popupChipPending": {
+    "message": "Ready",
+    "description": "Detection chip label when tab has not reported yet."
   }
 }
