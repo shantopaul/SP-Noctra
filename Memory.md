@@ -6,8 +6,8 @@
 **Version Target:** `1.0.0`  
 **Active Branch:** `feature/1.0.0`  
 **Last Updated:** 2026-12-28  
-**Current Phase:** Phase 6 Complete — Ready for Phase 7  
-**Active File:** None *(next: Phase 7 — Options Page & Site Rules Manager `src/options/options.{html,css,ts}`)*  
+**Current Phase:** Phase 7 Complete — Ready for Phase 8  
+**Active File:** None *(next: Phase 8 — Background orchestration `service-worker.ts`, `scheduler.ts`, `icon-manager.ts`, `menus-commands.ts`)*  
 
 ---
 
@@ -15,10 +15,10 @@
 
 | Field | Status |
 | :--- | :--- |
-| **Phase** | Phase 6 / 10 Complete |
-| **Currently Working On** | Phase 6 verification complete & pushed on `feature/1.0.0` |
-| **Next Immediate Task** | Phase 7: Full-tab Options page, schedule pickers, searchable per-site rules manager, JSON export/import & About |
-| **Build Status** | PASS (`node scripts/build.mjs` → `dist/`, 492ms; `early.js` 3.9 KB, `engine.js` 57.4 KB) |
+| **Phase** | Phase 7 / 10 Complete |
+| **Currently Working On** | Phase 7 verification complete & pushed on `feature/1.0.0` |
+| **Next Immediate Task** | Phase 8: Service worker router, schedule alarms, dynamic toolbar icon/badge, context menu & `Alt+Shift+D` command |
+| **Build Status** | PASS (`node scripts/build.mjs` → `dist/`, 533ms; `early.js` 3.9 KB, `engine.js` 57.4 KB) |
 | **Typecheck** | PASS (`tsc --noEmit`, 0 errors) |
 | **Lint** | PASS (`eslint .`, 0 errors, 0 warnings) |
 | **Format Check** | PASS (`prettier --check .`) |
@@ -83,6 +83,9 @@
 - [x] `_locales/en/messages.json` — added localized English strings for all Popup controls & detection chips.
 - [x] `src/popup/popup.html`, `popup.css`, `popup.ts` — minimal, calm, accessible `360px` popup with inline layered-eclipse mark, hostname + live detected chip (`Light` / `Already Dark` / `Mixed` / `Low Confidence` / `Restricted`), prominent per-site toggle switch, 5-mode segmented control, 4-theme layered swatch picker, live Brightness/Contrast/Warmth/Dim-media sliders + Reset, footer `All settings` link & `Alt+Shift+D` shortcut hint, reduced-motion & focus-visible support.
 
+### Phase 7 — Options Page & Per-Site Rules Manager (`feature/1.0.0`)
+- [x] `src/options/options.html`, `options.css`, `options.ts` — full-tab active-theme-mirrored settings experience with global mode segmented control, schedule time pickers (with midnight-wrap summary), 4-theme swatch picker, live eye-comfort sliders + Reset, searchable per-site rules manager (add rule form, cached detection badge, inline mode/theme overrides, delete, confirmed clear-all), sync/local storage status pill, JSON export/import with validation banners, themed `<dialog>` confirmation modal, confirmed reset-all, About/privacy summary, shortcut link, and honest browser limitations list.
+
 ---
 
 ## 3. Phase Progress Checklist
@@ -93,7 +96,7 @@
 - [x] **Phase 4:** Zero-white-flash injector, layered transform engine & media guard
 - [x] **Phase 5:** Dynamic content (`MutationObserver`), open Shadow DOM, iframes & `adoptedStyleSheets`
 - [x] **Phase 6:** Popup UI (`360px`)
-- [ ] **Phase 7:** Options page, searchable site rules manager, JSON export/import & reset
+- [x] **Phase 7:** Options page, searchable site rules manager, JSON export/import & reset
 - [ ] **Phase 8:** Background orchestration (modes, schedule alarms, shortcut, icon states, context menu)
 - [ ] **Phase 9:** Curated minimal site adapters & visual/performance polish
 - [ ] **Phase 10:** Playwright E2E fixture tests, `README.md`, `PRIVACY.md`, `QA_CHECKLIST.md`, `STORE_LISTING.md` & `.zip` package
@@ -125,4 +128,4 @@
 
 ## 6. Session Log
 
-- **2026-12-28:** Completed Phase 6 (`theme-vars.ts`, updated i18n strings, full `360px` active-theme-mirrored Popup UI with live controls); 62/62 unit tests, typecheck, lint, format:check, and build passing.
+- **2026-12-28:** Completed Phase 7 (`options.html`, `options.css`, `options.ts` with schedule pickers, searchable rules manager, JSON export/import, themed `<dialog>` confirmation, and About/limitations); 62/62 unit tests, typecheck, lint, format:check, and build passing.
